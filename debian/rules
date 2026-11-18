@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = alsaaudio
+export PYBUILD_SYSTEM = pyproject
+export PYBUILD_TEST_ARGS = '{interpreter}' -c 'import sys, sysconfig, alsaaudio; assert not sysconfig.get_config_var("Py_GIL_DISABLED") or (sys.flags.gil is None and not sys._is_gil_enabled())' && '{interpreter}' -m unittest discover -s '{dir}/tests' -p test_pcm_lifetime.py -v
+
+%:
+	dh $@ --buildsystem=pybuild
+
+override_dh_auto_build:
+	dh_auto_build
+	distinfo=$$(find .pybuild -type d -name 'pyalsaaudio-*.dist-info' -print -quit); \
+	test -n "$$distinfo"; \
+	PYTHONPATH="$(CURDIR)/$$(dirname "$$distinfo")" $(MAKE) -C doc SPHINXBUILD=sphinx-build
+
+override_dh_auto_test:
+	dh_auto_test -- --test-custom
+
+override_dh_auto_clean:
+	dh_auto_clean
+	$(MAKE) -C doc clean
+
+override_dh_installdocs:
+	dh_installdocs
+	dh_link usr/share/javascript/jquery/jquery.js usr/share/doc/python3-alsaaudio/html/_static/jquery.js
+	dh_link usr/share/javascript/underscore/underscore.js usr/share/doc/python3-alsaaudio/html/_static/underscore.js

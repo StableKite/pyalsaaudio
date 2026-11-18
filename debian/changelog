@@ -1,0 +1,139 @@
+pyalsaaudio (0.10.0-0.1build6) resolute; urgency=medium
+
+  * No-change rebuild to drop Python 3.13 bits.
+
+ -- Matthias Klose <doko@ubuntu.com>  Fri, 20 Mar 2026 11:31:40 +0100
+
+pyalsaaudio (0.10.0-0.1build5) resolute; urgency=medium
+
+  * No-change rebuild with Python 3.14 as supported version
+
+ -- Graham Inggs <ginggs@ubuntu.com>  Sat, 18 Oct 2025 13:34:50 +0000
+
+pyalsaaudio (0.10.0-0.1build4) plucky; urgency=medium
+
+  * No-change rebuild with Python 3.13 only
+
+ -- Graham Inggs <ginggs@ubuntu.com>  Tue, 04 Mar 2025 17:53:27 +0000
+
+pyalsaaudio (0.10.0-0.1build3) plucky; urgency=medium
+
+  * SRU: #2083480: No-change rebuild to add support for Python 3.13.
+
+ -- Matthias Klose <doko@ubuntu.com>  Wed, 13 Nov 2024 10:03:44 +0100
+
+pyalsaaudio (0.10.0-0.1build2) noble; urgency=medium
+
+  * No-change rebuild for CVE-2024-3094
+
+ -- William Grant <wgrant@ubuntu.com>  Mon, 01 Apr 2024 18:20:51 +1100
+
+pyalsaaudio (0.10.0-0.1build1) noble; urgency=medium
+
+  * No-change rebuild against libasound2t64
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Tue, 12 Mar 2024 07:00:46 +0000
+
+pyalsaaudio (0.10.0-0.1) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * New upstream version. Closes: #980244.
+    - Ready for Python 3.12. Closes: #1055564.
+  * Don't patch the current test to succeed in case of a missing
+    sound card and mark it as flaky instead.
+
+ -- Matthias Klose <doko@debian.org>  Wed, 03 Jan 2024 09:59:33 +0100
+
+pyalsaaudio (0.8.4-1.1) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Drop python3 support; Closes: #937385
+
+ -- Sandro Tosi <morph@debian.org>  Sun, 22 Dec 2019 23:11:25 -0500
+
+pyalsaaudio (0.8.4-1) unstable; urgency=medium
+
+  * New upstream version 0.8.4 (closes: #613091, #909226)
+  * debian/watch: use pypi.debian.net
+  * debian/changelog: remove trailing space
+  * debian/compat: bump to 10
+  * debian/control:
+    - add python3-alsaaubio binary
+    - depends on sphinx and debhelper 10
+    - add homepage, bump S-V to 4.2.1
+    - update long descriptions
+  * debian/rules:
+    - rewrite for modern debhelper
+    - run tests and build documentation
+  * debian/python*-alsaaudio.docs:
+    - moved from debian/docs
+    - README removed upstream
+    - add python3 docs
+  * debian/python*-alsaaudio.examples:
+    - renamed from examples
+    - remove test.py
+  * debian/patches/:
+    - playwav_py3.patch: fix playwav.py for python3
+    - mixertest_args.patch: update mixertest.py arguments
+    - update_doc_style.patch: use classic theme for docs
+    - fix_tests.py: fix all tests in user mode
+    - fix_tests.py: skip tests on alsa exception
+    - series: update list of patches
+  * debian/tests/: add minimal autopkgtest config
+
+ -- Paul Brossier <piem@debian.org>  Fri, 21 Sep 2018 16:45:13 +0200
+
+pyalsaaudio (0.7-1) unstable; urgency=medium
+
+  * New upstream release
+  * Upgrade package to 3.0 (quilt)
+
+ -- Paul Brossier <piem@debian.org>  Sun, 29 Dec 2013 09:55:13 -0400
+
+pyalsaaudio (0.5+svn36-1) unstable; urgency=low
+
+  * New upstream version with more patches in svn
+  * debian/control:
+    - remove rafl from maintainer field (closes: #523169)
+    - add Build-Depends on sphinx
+    - span Build-Depends on multiple lines
+    - change section to python, bump Standards-Version, fix typo on API
+    - add a recommends on libjs-jquery
+  * debian/rules:
+    - rebuild documentation using sphinx
+    - remove dh_python call
+    - make a link to packaged jquery.js
+    - do not compress javascript files
+  * debian/docs: install freshly generated documentation (closes: #408349)
+  * debian/watch: update to match new tarballs
+
+ -- Paul Brossier <piem@debian.org>  Wed, 16 Sep 2009 14:49:43 +0200
+
+pyalsaaudio (0.2-1) unstable; urgency=low
+
+  * New upstream release
+  * Add a watch file
+  * Use debian/examples and debian/docs
+  * Merge changelog with ubuntu
+  * Add myself to uploaders field
+  * Upload to debian (closes: #382796)
+
+ -- Paul Brossier <piem@debian.org>  Sun, 13 Aug 2006 17:08:01 +0200
+
+pyalsaaudio (0.1-1) unstable; urgency=low
+
+  * Initial release.
+
+ -- Florian Ragwitz <rafl@debian.org>  Wed,  9 Aug 2006 00:18:33 +0200
+
+pyalsaaudio (0.1-1ubuntu1) hoary; urgency=low
+
+  * Upload to hoary with python2.4 support
+
+ -- Thom May <thom@ubuntu.com>  Sat, 29 Jan 2005 12:47:04 +0000
+
+pyalsaaudio (0.1-1) unstable; urgency=low
+
+  * First upload.
+
+ -- Thom May <thom@debian.org>  Fri, 07 Jan 2005 19:19:49 +0000
