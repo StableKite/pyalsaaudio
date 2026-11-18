@@ -58,8 +58,7 @@ ext-modules = [
 ]
 
 [tool.setuptools.package-data]
-"alsaaudio-stubs" = ["*.pyi"]
-"pyalsaaudio_runtime" = ["alsa-config/**/*.conf", "alsa-config/*.conf", "COPYING.alsa-lib", "SOURCES.alsa-lib.txt", "CONFIGURATION_SHA256.json"]
+"*" = ["*.pyi", "alsa-config/**/*.conf", "alsa-config/*.conf", "COPYING.alsa-lib", "SOURCES.alsa-lib.txt", "CONFIGURATION_SHA256.json"]
 
 
 [tool.cibuildwheel]
